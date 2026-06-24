@@ -1,6 +1,6 @@
 ### Movie Tickets
 
-Movie Ticket
+Movie Tickets
 
 ### Installation
 

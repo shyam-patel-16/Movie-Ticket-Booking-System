@@ -1,7 +1,7 @@
 app_name = "movie_tickets"
 app_title = "Movie Tickets"
 app_publisher = "shyam"
-app_description = "Movie Ticket"
+app_description = "Movie Tickets"
 app_email = "shyampatel0016@gmail.com"
 app_license = "mit"
 

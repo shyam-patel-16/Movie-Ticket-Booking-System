@@ -3,7 +3,7 @@ name = "movie_tickets"
 authors = [
     { name = "shyam", email = "shyampatel0016@gmail.com"}
 ]
-description = "Movie Ticket"
+description = "Movie Tickets"
 requires-python = ">=3.14"
 readme = "README.md"
 dynamic = ["version"]
