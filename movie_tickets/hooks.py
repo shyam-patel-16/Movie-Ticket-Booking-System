@@ -5,7 +5,19 @@ app_description = "Movie Tickets"
 app_email = "shyampatel0016@gmail.com"
 app_license = "mit"
 
-# Apps
+
+
+fixtures = [
+    {
+        "dt": "Custom Field",
+        "filters": [
+            ["module", "=", "Movie Tickets"]
+        ]
+    },
+    {
+        "dt": "Property Setter"
+    }
+]
 # ------------------
 
 # required_apps = []

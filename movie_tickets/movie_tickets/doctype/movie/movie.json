@@ -1,0 +1,133 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "MOV-.#####",
+ "creation": "2026-06-24 15:27:26.378337",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "slug",
+  "language",
+  "genre",
+  "duration_minutes",
+  "release_date",
+  "end_date",
+  "rating",
+  "director",
+  "movie_cast",
+  "synopsis",
+  "poster",
+  "trailer_url",
+  "movie_status"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "options": "Mandatory"
+  },
+  {
+   "fieldname": "slug",
+   "fieldtype": "Data",
+   "label": "Slug",
+   "options": "Unique, Read Only"
+  },
+  {
+   "fieldname": "language",
+   "fieldtype": "Select",
+   "label": "Language",
+   "options": "English\nHindi\nGujarati\nTamil\nTelugu\nOther (Mandatory)"
+  },
+  {
+   "fieldname": "genre",
+   "fieldtype": "Link",
+   "label": "Genre",
+   "options": "Movie Genre"
+  },
+  {
+   "fieldname": "duration_minutes",
+   "fieldtype": "Int",
+   "label": "Duration (Minutes)",
+   "options": "Mandatory"
+  },
+  {
+   "fieldname": "release_date",
+   "fieldtype": "Date",
+   "label": "Release Date",
+   "options": "Mandatory"
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "End Date"
+  },
+  {
+   "fieldname": "rating",
+   "fieldtype": "Select",
+   "label": "Rating",
+   "options": "U\nUA\nA\nS (Default: UA)"
+  },
+  {
+   "fieldname": "director",
+   "fieldtype": "Data",
+   "label": "Director"
+  },
+  {
+   "fieldname": "movie_cast",
+   "fieldtype": "Small Text",
+   "label": "Movie Cast"
+  },
+  {
+   "fieldname": "synopsis",
+   "fieldtype": "Text Editor",
+   "label": "Synopsis"
+  },
+  {
+   "fieldname": "poster",
+   "fieldtype": "Attach Image",
+   "label": "Poster"
+  },
+  {
+   "fieldname": "trailer_url",
+   "fieldtype": "Data",
+   "label": "Trailer URL"
+  },
+  {
+   "fieldname": "movie_status",
+   "fieldtype": "Select",
+   "label": "Movie Status",
+   "options": "Upcoming\nNow Showing\nEnded (Read Only, Default: Upcoming)"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-06-24 15:52:58.775912",
+ "modified_by": "Administrator",
+ "module": "Movie Tickets",
+ "name": "Movie",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
