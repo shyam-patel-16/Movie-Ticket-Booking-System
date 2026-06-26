@@ -1,0 +1,73 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+
+<style>
+.movie-card {
+    height: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+.movie-card img {
+    width: 100%;
+    height: 400px;   /* બધા પોસ્ટર એકસરખા સાઇઝ */
+    object-fit: cover;
+}
+
+.movie-card .p-3 {
+    min-height: 220px;
+}
+</style>
+
+<h2 class="mb-4">Now Showing</h2>
+
+<div class="row">
+
+{% for movie in movies %}
+
+<div class="col-md-3 mb-4">
+
+    <div class="card movie-card">
+
+        <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+
+        <div class="p-3">
+
+            <h5>{{ movie.title }}</h5>
+
+            <p>
+                {{ movie.language }}
+                |
+                {{ movie.genre }}
+            </p>
+
+            <p>
+                Rating: {{ movie.rating }}
+            </p>
+
+           {% if movie.duration_minutes %}
+<p>
+    Duration: {{ movie.duration_minutes }}
+</p>
+{% endif %}
+            <a
+                href="/movieshows?movie={{ movie.name }}"
+                class="btn btn-primary btn-block">
+
+                View Shows
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

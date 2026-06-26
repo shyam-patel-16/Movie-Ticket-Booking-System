@@ -1,0 +1,11 @@
+{
+ "add_total_row": 1,
+ "creation": "2026-06-26 00:00:00",
+ "doctype": "Report",
+ "is_standard": "Yes",
+ "module": "Movie Tickets",
+ "name": "Box Office Collection Report",
+ "ref_doctype": "Movie",
+ "report_name": "Box Office Collection Report",
+ "report_type": "Script Report"
+}

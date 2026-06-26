@@ -1,0 +1,213 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+
+<style>
+.movie-container {
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+.movie-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.show-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+}
+
+.show-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,.12);
+    transition: all .3s ease;
+}
+
+.show-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.18);
+}
+
+.movie-poster {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.show-content {
+    padding: 20px;
+}
+
+.movie-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #222;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.info-label {
+    font-weight: 600;
+    color: #666;
+}
+
+.info-value {
+    color: #222;
+}
+
+.price {
+    color: #28a745;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.seats {
+    color: #007bff;
+    font-weight: 600;
+}
+
+.book-btn {
+    width: 100%;
+    margin-top: 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 10px;
+}
+
+.login-btn {
+    background: #f84464;
+    border: none;
+}
+
+.book-now-btn {
+    background: #28a745;
+    border: none;
+}
+
+.badge-show {
+    background: #f84464;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+</style>
+
+<div class="movie-container">
+
+    <div class="movie-header">
+        <h1>🎬 Available Shows</h1>
+        <p>Select your preferred show and book tickets instantly</p>
+    </div>
+
+    <div class="show-grid">
+
+        {% for show in shows %}
+
+        <div class="show-card">
+
+       <div class="show-images">
+
+    {% if show.poster %}
+        <img src="{{ show.poster }}" class="movie-poster">
+    {% endif %}
+
+    {% if show.image_1 %}
+        <img src="{{ show.image_1 }}" class="movie-poster" style="margin-top:10px;">
+    {% endif %}
+
+    {% if show.image_2 %}
+        <img src="{{ show.image_2 }}" class="movie-poster" style="margin-top:10px;">
+    {% endif %}
+
+    {% if show.image_3 %}
+        <img src="{{ show.image_3 }}" class="movie-poster" style="margin-top:10px;">
+    {% endif %}
+
+</div>
+
+            <div class="show-content">
+
+                <span class="badge-show">NOW SHOWING</span>
+
+              {% if show.movie %}
+<div class="movie-title">
+    {{ show.movie }}
+</div>
+{% endif %}
+
+{% if show.show_date %}
+<div class="info-row">
+    <span class="info-label">📅 Date</span>
+    <span class="info-value">
+        {{ frappe.utils.formatdate(show.show_date) }}
+    </span>
+</div>
+{% endif %}
+
+{% if show.start_time %}
+<div class="info-row">
+    <span class="info-label">⏰ Time</span>
+    <span class="info-value">
+        {{ show.start_time }}
+    </span>
+</div>
+{% endif %}
+
+{% if show.available_seats %}
+<div class="info-row">
+    <span class="info-label">💺 Seats</span>
+    <span class="seats">
+        {{ show.available_seats }}
+    </span>
+</div>
+{% endif %}
+
+{% if show.ticket_price %}
+<div class="info-row">
+    <span class="info-label">🎟 Ticket</span>
+    <span class="price">
+        ₹{{ show.ticket_price }}
+    </span>
+</div>
+{% endif %}
+                {% if frappe.session.user == "Guest" %}
+
+                <a href="/login"
+                   class="btn btn-danger book-btn login-btn">
+                    Login To Book
+                </a>
+
+                {% else %}
+
+              <a href="/app/ticket-booking/new-ticket-booking?show={{ show.name }}"
+   class="btn btn-success book-btn book-now-btn">
+    Book Now
+</a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

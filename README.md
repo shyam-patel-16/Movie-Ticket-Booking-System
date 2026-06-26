@@ -38,3 +38,23 @@ This app can use GitHub Actions for CI. The following workflows are configured:
 ### License
 
 mit
+
+## Data Migration Patches
+
+### Patch 1 – Recalculate Show Seat Counts
+- Recalculated `booked_seats` using confirmed bookings.
+- Updated `available_seats = total_seats - booked_seats`.
+
+### Patch 2 – Set Movie Slugs
+- Generated slug from movie title where slug was empty.
+
+### Patch 3 – Populate Booking Source
+- Updated all existing Ticket Bookings having empty booking_source.
+- Default value set to **Counter**.
+
+## Verification
+
+- Ran `bench migrate`
+- Verified Show seat counts.
+- Verified Movie slugs.
+- Verified Booking Source values.

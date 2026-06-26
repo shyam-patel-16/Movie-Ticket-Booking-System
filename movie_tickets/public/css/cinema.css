@@ -1,0 +1,60 @@
+.booking-pending{
+    background:#ffc107;
+    color:#000;
+}
+
+.booking-confirmed{
+    background:#28a745;
+    color:#fff;
+}
+
+.booking-expired{
+    background:#dc3545;
+    color:#fff;
+}
+
+.booking-cancelled{
+    background:#6c757d;
+    color:#fff;
+}
+
+.houseful{
+
+    animation:pulse 1s infinite;
+
+    color:red;
+
+    font-weight:bold;
+
+}
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.1);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+.seat-available{
+color:green;
+font-weight:bold;
+}
+
+.seat-limited{
+color:orange;
+font-weight:bold;
+}
+
+.seat-full{
+color:red;
+font-weight:bold;
+}

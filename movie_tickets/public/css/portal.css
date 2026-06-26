@@ -1,0 +1,17 @@
+.movie-card {
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.movie-card:hover {
+    transform: translateY(-5px);
+}
+
+.movie-poster {
+    height: 350px;
+    object-fit: cover;
+}
+
+.card {
+    box-shadow: 0 2px 10px rgba(0,0,0,.1);
+}

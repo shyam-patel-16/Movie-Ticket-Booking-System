@@ -17,8 +17,8 @@
   "total_seats",
   "available_seats",
   "booked_seats",
-  "show_status",
-  "ticket_price"
+  "ticket_price",
+  "show_status"
  ],
  "fields": [
   {
@@ -106,7 +106,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-06-24 19:27:35.165875",
+ "modified": "2026-06-26 12:55:21.535213",
  "modified_by": "Administrator",
  "module": "Movie Tickets",
  "name": "Show",

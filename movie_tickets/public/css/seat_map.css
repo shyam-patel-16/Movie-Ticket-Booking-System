@@ -1,0 +1,36 @@
+.seat-row{
+    margin-bottom:10px;
+}
+
+.seat-btn{
+    width:40px;
+    height:40px;
+    margin:3px;
+    border:none;
+    border-radius:5px;
+    color:#fff;
+    font-size:12px;
+}
+
+.seat-available{
+    background:#28a745;
+}
+
+.seat-booked{
+    background:#dc3545;
+    cursor:not-allowed;
+}
+
+.seat-selected{
+    background:#ffc107;
+    color:#000;
+}
+
+.legend{
+    margin-bottom:15px;
+    font-weight:bold;
+}
+
+.legend span{
+    margin-right:20px;
+}

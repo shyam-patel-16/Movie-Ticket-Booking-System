@@ -18,6 +18,62 @@ fixtures = [
         "dt": "Property Setter"
     }
 ]
+
+
+doctype_js = {
+    "Ticket Booking": "public/js/ticket_booking.js",
+    "Show": "public/js/show.js"
+}
+
+doctype_list_js = {
+    "Movie": "public/js/movie_list.js",
+    "Show": "public/js/show_list.js"
+}
+
+has_permission = {
+    "Ticket Booking":
+        "movie_tickets.movie_tickets.doctype.ticket_booking.ticket_booking.has_permission"
+}
+
+
+app_include_css = [
+    "/assets/movie_tickets/css/portal.css"
+]
+
+scheduler_events = {
+    "cron": {
+        "*/5 * * * *": [
+            "movie_tickets.scheduler.auto_expire_unpaid_bookings"
+        ],
+        "0 23 * * *": [
+            "movie_tickets.scheduler.daily_revenue_digest"
+        ]
+    },
+    "daily": [
+        "movie_tickets.scheduler.update_movie_status"
+    ],
+    "hourly": [
+        "movie_tickets.scheduler.update_show_status"
+    ]
+}
+
+
+override_whitelisted_methods = {
+    "frappe.client.get_count":
+        "movie_tickets.overrides.client.get_count"
+}
+doc_events = {
+    "Ticket Booking": {
+        "after_insert": "movie_tickets.events.ticket_booking.after_insert",
+        "on_submit": "movie_tickets.events.ticket_booking.on_submit"
+    }
+}
+app_include_css = [
+    "/assets/movie_tickets/css/portal.css",
+    "/assets/movie_tickets/css/cinema.css",
+]
+
+
 # ------------------
 
 # required_apps = []

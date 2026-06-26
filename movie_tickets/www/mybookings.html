@@ -1,0 +1,80 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+
+<h2>My Bookings</h2>
+
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+    <th>Booking ID</th>
+    <th>Movie</th>
+    <th>Date</th>
+    <th>Amount</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for booking in bookings %}
+
+<tr>
+
+    <td>{{ booking.name }}</td>
+
+    <td>{{ booking.movie_title }}</td>
+
+    <td>{{ booking.show_date }}</td>
+
+    <td>₹{{ booking.total_amount }}</td>
+
+    <td>
+
+        {% if booking.booking_status=="Confirmed" %}
+
+            <span class="badge badge-success">
+                Confirmed
+            </span>
+
+        {% elif booking.booking_status=="Pending" %}
+
+            <span class="badge badge-warning">
+                Pending
+            </span>
+
+        {% else %}
+
+            <span class="badge badge-danger">
+                Cancelled
+            </span>
+
+        {% endif %}
+
+    </td>
+
+    <td>
+
+        <a
+        href="/app/ticket-booking/{{ booking.name }}"
+        target="_blank">
+
+            Open
+
+        </a>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}
